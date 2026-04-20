@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Home | MISBA Club</title>
+    
+    <link rel="icon" type="image/png" href="images/Logo.jpg">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MISBA Club</div>
+        <button class="menu-toggle" id="mobile-menu">☰</button>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="board.html">Executive Board</a></li>
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="projects.html">Project Showcase</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="content-section">
+        <h2>Upcoming Events</h2>
+        <p>Don't miss out on our upcoming meetings, guest speakers, and workshops. Click the button next to any event to add it straight to your schedule!</p>
+
+        <div class="events-container">
+            
+            <div class="event-card">
+                <div class="event-date">
+                    <span class="month editable">Oct</span>
+                    <span class="day editable">12</span>
+                </div>
+                <div class="event-details">
+                    <h3 class="editable">MISBA Fall Kickoff Meeting</h3>
+                    <p class="event-meta editable">📍 LSBE Room 118 | ⏰ 5:00 PM - 6:00 PM</p>
+                    <p class="editable">Join us for our first meeting of the semester! Learn about what the club does, meet the executive board, and grab some free pizza.</p>
+                </div>
+                <div class="event-action">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=MISBA+Fall+Kickoff+Meeting&details=Join+us+for+our+first+meeting+of+the+semester!&location=LSBE+Room+118&dates=20241012T220000Z/20241012T230000Z" 
+                       target="_blank" 
+                       class="btn secondary-btn cal-btn">📅 Add to Calendar</a>
+                    
+                    <button class="admin-edit-btn" onclick="toggleEdit(this)">✏️ Edit</button>
+                </div>
+            </div>
+
+            <div class="event-card">
+                <div class="event-date">
+                    <span class="month editable">Nov</span>
+                    <span class="day editable">05</span>
+                </div>
+                <div class="event-details">
+                    <h3 class="editable">AI Shark Tank Prep Workshop</h3>
+                    <p class="event-meta editable">📍 Library Tech Lab | ⏰ 6:00 PM - 7:30 PM</p>
+                    <p class="editable">Get a crash course on how to structure your pitch and utilize AI tools effectively before the big competition.</p>
+                </div>
+                <div class="event-action">
+                    <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=AI+Shark+Tank+Prep+Workshop&details=Get+a+crash+course+on+how+to+structure+your+pitch.&location=Library+Tech+Lab&dates=20241105T230000Z/20241106T003000Z" 
+                       target="_blank" 
+                       class="btn secondary-btn cal-btn">📅 Add to Calendar</a>
+                       
+                    <button class="admin-edit-btn" onclick="toggleEdit(this)">✏️ Edit</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+
+    <script>
+        function toggleEdit(button) {
+            // Find the specific event card we are editing
+            const card = button.closest('.event-card');
+            // Find all the text elements inside this card that we allowed to be editable
+            const editableElements = card.querySelectorAll('.editable');
+            
+            // Check if we are currently editing
+            const isEditing = card.classList.contains('is-editing');
+
+            if (!isEditing) {
+                // SWITCH TO EDIT MODE
+                card.classList.add('is-editing');
+                button.innerHTML = "💾 Save";
+                button.style.backgroundColor = "#28a745"; // Make button green
+
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'true');
+                    el.style.border = "2px dashed #7A0019";
+                    el.style.backgroundColor = "#fffbcc"; // Light yellow highlight
+                    el.style.padding = "4px";
+                    el.style.borderRadius = "4px";
+                });
+            } else {
+                // SWITCH TO SAVE MODE
+                card.classList.remove('is-editing');
+                button.innerHTML = "✏️ Edit";
+                button.style.backgroundColor = "#555"; // Revert to gray
+
+                editableElements.forEach(el => {
+                    el.setAttribute('contenteditable', 'false');
+                    el.style.border = "none";
+                    el.style.backgroundColor = "transparent";
+                    el.style.padding = "0";
+                });
+
+                // Alert the officer about the database limitation
+                alert("Changes applied to your screen! \n\nREMINDER: Because this site does not have a database, these changes will disappear when you refresh. You must copy your new text into the events.html file to make it permanent for all users.");
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>Home | MISBA Club</title>
+    
+    <link rel="icon" type="image/png" href="images/Logo.jpg">
+    
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav>
+        <div class="logo">MISBA Club</div>
+        <button class="menu-toggle" id="mobile-menu">☰</button>
+        
+        <ul class="nav-links" id="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="board.html">Executive Board</a></li>
+            <li><a href="events.html">Upcoming Events</a></li>
+            <li><a href="projects.html">Project Showcase</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="content-section">
+        <h2>Executive Board</h2>
+        <p>Meet the dedicated students leading the MISBA Club and connecting you with opportunities in Business Analytics and MIS.</p>
+
+        <div class="board-grid">
+            
+            <div class="member-card">
+                <div class="card-image-wrapper">
+                    <img src="images/Member 4 President.jpg" alt="Reid - President">
+                </div>
+                <h3>Reid</h3>
+                <p class="role">President</p>
+                <p class="description">"Gives me the opportunity to be a part of the cutting edge of something. It also creates different perspectives, and by tracking and analyzing, you can make better predictions."</p>
+            </div>
+
+            <div class="member-card">
+                <div class="card-image-wrapper">
+                    <img src="images/Member 1 VP.jpg" alt="Haley - Vice President">
+                </div>
+                <h3>Haley</h3>
+                <p class="role">Vice President</p>
+                <p class="description">"I'm especially interested in how it connects to the human side of business, like in HR, where data can be used to understand people better and improve the workplace."</p>
+            </div>
+
+            <div class="member-card">
+                <div class="card-image-wrapper">
+                    <img src="images/Member 2.jpg" alt="John - General Coordinator">
+                </div>
+                <h3>John</h3>
+                <p class="role">General Coordinator</p>
+                <p class="description">"Being able to be part of a community that works with data and logic. It offers new ways to think that connect to the workforce. You meet people in the career, see what the job is like, and start building a network."</p>
+            </div>
+
+            <div class="member-card">
+                <div class="card-image-wrapper">
+                    <img src="images/Member 3 Jaci.jpg" alt="Jaci - General Coordinator">
+                </div>
+                <h3>Jaci</h3>
+                <p class="role">General Coordinator</p>
+                <p class="description">"I like how MIS/BA connects logic with data and helps turn information into predictions and decisions. I also like how so many companies use analytics, because it broadens my career possibilities."</p>
+            </div>
+
+        </div> </section>
+
+    <script src="script.js"></script>
+    <script>
+        // Data derived directly from the user's images
+        const boardData = {
+            reid: {
+                name: "Reid",
+                role: "President",
+                img: "reid.jpg",
+                desc: `"Gives me the opportunity to be a part of the cutting edge of something. It also creates different perspectives, and by trac king and analyzing, you can make better predictions."`
+            },
+            john: {
+                name: "John",
+                role: "General Coordinator",
+                img: "john.jpg",
+                desc: `"Being able to be part of a community that works with data and logic. It offers new ways to think that connect to the workforce. You meet people in the career, see what the job is like, and start building a network."`
+            },
+            jaci: {
+                name: "Jaci",
+                role: "General Coordinator",
+                img: "jaci.jpg",
+                desc: `"I like how MIS/BA connects logic with data and helps turn information into predictions and decisions. I also like how so many companies use analytics, because it broaden s my career possibilities."`
+            },
+            haley: {
+                name: "Haley",
+                role: "Vice President",
+                img: "haley.jpg",
+                desc: `"I'm especially interested in how it connects to the human side of business, like in HR, where data can be used to understand people better and improve the workplace."`
+            }
+        };
+
+        const memberSelect = document.getElementById('member-select');
+        const profileImage = document.getElementById('profile-image');
+        const profileName = document.getElementById('profile-name');
+        const profileRole = document.getElementById('profile-role');
+        const profileDesc = document.getElementById('profile-desc');
+
+        // Function to update the profile card based on the selection
+        memberSelect.addEventListener('change', function() {
+            const selectedMember = boardData[this.value];
+            if (selectedMember) {
+                profileImage.src = selectedMember.img;
+                profileImage.alt = `Profile image of ${selectedMember.name}`;
+                profileName.textContent = selectedMember.name;
+                profileRole.textContent = selectedMember.role;
+                profileDesc.textContent = selectedMember.desc;
+            }
+        });
+    </script>
+</body>
+</html>
